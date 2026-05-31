@@ -1,0 +1,269 @@
+HTML
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para el amor de mi vida ❤️</title>
+    <!-- Importamos fuentes bonitas y la librería de confeti -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffe6e6 0%, #ffb3c1 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #4a4a4a;
+        }
+
+        header h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #ff4d6d;
+            font-size: 3.2rem;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.93);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        /* Música */
+        .music-player {
+            background: #fff0f3;
+            padding: 12px;
+            border-radius: 50px;
+            margin-bottom: 25px;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 90%;
+        }
+        .music-player span {
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #ff4d6d;
+        }
+        audio {
+            height: 35px;
+            width: 100%;
+        }
+
+        /* Contador */
+        .counter-title {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ff758f;
+            font-weight: 600;
+        }
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        .time-box {
+            background: #ff4d6d;
+            color: white;
+            padding: 10px;
+            border-radius: 12px;
+            min-width: 55px;
+            flex: 1;
+        }
+        .time-box span {
+            display: block;
+            font-size: 1.6rem;
+            font-weight: bold;
+        }
+        .time-box label {
+            font-size: 0.75rem;
+        }
+
+        /* Foto Animada Romántica */
+        .photo-frame {
+            margin: 30px auto;
+            width: 90%;
+            max-width: 350px;
+            border: 12px solid white;
+            border-bottom: 45px solid white;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+            transform: rotate(1.5deg);
+            transition: transform 0.3s;
+            position: relative;
+        }
+        .photo-frame:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+        .photo-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+        }
+        .photo-caption {
+            font-family: 'Dancing Script', cursive;
+            position: absolute;
+            bottom: -38px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 1.5rem;
+            color: #ff4d6d;
+            font-weight: bold;
+        }
+
+        /* Botón Sorpresa */
+        .btn-love {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-love:hover {
+            background: #ff758f;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.6);
+        }
+
+        /* Carta Oculta Coqueta */
+        .carta-oculta {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            border-left: 4px dashed #ff4d6d;
+            background: #fff0f3;
+            border-radius: 10px;
+            text-align: left;
+            line-height: 1.6;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Para mi flaquito hermoso... ❤️</h1>
+    </header>
+
+    <div class="container">
+        <!-- CANCIÓN COQUETA DE GRUPO FRONTERA -->
+        <div class="music-player">
+            <span>🎵 Dale play, nuestra canción coqueta:</span>
+            <audio controls loop>
+                <!-- Cover instrumental/acústico de alta calidad de No Se Va -->
+                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+                Tu navegador no soporta audio.
+            </audio>
+        </div>
+
+        <!-- CONTADOR DE TIEMPO AUTOMÁTICO -->
+        <div class="counter-title">Tiempo sumando momentos hermosos</div>
+        <div class="timer">
+            <div class="time-box"><span id="dias">00</span><label>Días</label></div>
+            <div class="time-box"><span id="horas">00</span><label>Horas</label></div>
+            <div class="time-box"><span id="minutos">00</span><label>Min</label></div>
+            <div class="time-box"><span id="segundos">00</span><label>Seg</label></div>
+        </div>
+
+        <!-- FOTO ANIMADA ROMÁNTICA -->
+        <div class="photo-frame">
+            <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=500" alt="Amor Animado">
+            <div class="photo-caption">Tú y yo contra el mundo ✨</div>
+        </div>
+
+        <!-- BOTÓN SORPRESA -->
+        <p>Tengo un secreto que confesarte...</p>
+        <button class="btn-love" onclick="mostrarSorpresa()">Presiona aquí 💖</button>
+
+        <!-- CARTA COQUETA -->
+        <div id="carta" class="carta-oculta">
+            <p><strong>¡Hola, mi amor hermoso! 😍</strong></p>
+            <p>Hice esta página solo para recordarte lo muchísimo que me encantas. No sé qué tienes, pero cada vez que hablo contigo o me sonríes, me dejas flotando en las nubes. ¡Es imposible no derretirse contigo!</p>
+            <p>Tal vez no recordemos la fecha exacta en la que todo empezó (jaja, detallitos), pero lo que sí sé con total certeza es que desde ese momento mi vida es muchísimo más bonita y feliz gracias a ti.</p>
+            <p>Me encantas de una manera inexplicable, me fascinas completo y me encanta presumirte. Eres mi persona favorita en todo el planeta. ¡Te amo con todo mi corazón! 🌹✨</p>
+        </div>
+    </div>
+
+    <script>
+        // Simulamos una fecha aproximada de hace poco más de un año atrás automáticamente
+        const fechaInicio = new Date();
+        fechaInicio.setFullYear(fechaInicio.getFullYear() - 1);
+        fechaInicio.setMonth(fechaInicio.getMonth() - 2); 
+
+        function actualizarContador() {
+            const ahora = new Date();
+            const diferencia = ahora - fechaInicio;
+
+            const d = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+            document.getElementById('dias').innerText = d < 10 ? '0' + d : d;
+            document.getElementById('horas').innerText = h < 10 ? '0' + h : h;
+            document.getElementById('minutos').innerText = m < 10 ? '0' + m : m;
+            document.getElementById('segundos').innerText = s < 10 ? '0' + s : s;
+        }
+        
+        setInterval(actualizarContador, 1000);
+        actualizarContador();
+
+        function mostrarSorpresa() {
+            const carta = document.getElementById('carta');
+            carta.style.display = 'block';
+
+            var duration = 3.5 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+              confetti({
+                particleCount: 4,
+                angle: 60,
+                spread: 60,
+                origin: { x: 0 },
+                colors: ['#ff4d6d', '#ff758f', '#ffb3c1']
+              });
+              confetti({
+                particleCount: 4,
+                angle: 120,
+                spread: 60,
+                origin: { x: 1 },
+                colors: ['#ff4d6d', '#ff758f', '#ffb3c1']
+              });
+
+              if (Date.now() < end) {
+                requestAnimationFrame(frame);
+              }
+            }());
+        }
+    </script>
+</body>
+</html>
+</html>
